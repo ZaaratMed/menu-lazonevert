@@ -10,9 +10,8 @@
 @font-face{font-family:Marcellus;src:url(assets/fonts/marcellus.woff2) format("woff2")}
 @font-face{font-family:"Alegreya Sans";font-weight:500;src:url(assets/fonts/alegreya-sans-500.woff2) format("woff2")}
 @font-face{font-family:"Alegreya Sans";font-weight:700;src:url(assets/fonts/alegreya-sans-700.woff2) format("woff2")}
-@font-face{font-family:"El Messiri";font-weight:400 700;src:url(assets/fonts/el-messiri-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#f1e8d5;color:#0c2c1f;font:500 17px/1.45 "Alegreya Sans","El Messiri",system-ui,sans-serif;font-variant-numeric:lining-nums}
+body{margin:0;background:#f1e8d5;color:#0c2c1f;font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums}
 h1{font:400 clamp(32px,6vw,46px)/1.08 Marcellus,Georgia,serif;margin:0 0 8px}
 form{max-width:860px;margin:auto;padding:36px 20px 28px}
 form p{margin:0;max-width:62ch}
@@ -33,7 +32,7 @@ button:disabled{background:#0c2c1f33;color:#0c2c1f99;cursor:not-allowed}
 .qr.vide svg{opacity:.12}
 .qr.vide::after{content:"Lien à mettre";position:absolute;inset:0;display:grid;place-items:center;color:#9a2318;font:700 5mm "Alegreya Sans",sans-serif}
 .carte strong{display:block;font:400 6.6mm/1.15 Marcellus,Georgia,serif;margin-top:4mm}
-.carte span{font:600 5mm/1.5 "El Messiri",sans-serif;color:#12603f}
+.carte span{font:500 4.6mm/1.5 "Alegreya Sans",sans-serif;color:#12603f}
 .sombre .carte{background:#0b2d21 url(assets/marbre.webp) center/150mm;color:#f6eedc;outline-color:#f6eedc55}.sombre .carte span{color:#f5dfa8}
 .carte em{font:700 5.2mm/1 "Alegreya Sans",sans-serif;color:#0b2d21;background:#e9c77f;padding:1.7mm 5mm;border-radius:5mm;margin-top:2.6mm}
 @media(max-width:620px){.champs{grid-template-columns:1fr 1fr}.champs label:first-child{grid-column:1/-1}#feuilles{align-items:flex-start}}
@@ -78,7 +77,7 @@ button:disabled{background:#0c2c1f33;color:#0c2c1f99;cursor:not-allowed}
     for (let t = de; t <= a; t++) {
       let url = 'https://exemple.ma/?table=' + t;
       if (u) { const v = new URL(u); v.hash = ''; v.searchParams.set('table', t); url = v.href; }
-      cartes.push(`<article class="carte"><img src="assets/logo.webp" alt="La Zone Verte"><div class="qr ${u ? '' : 'vide'}">${qr(url)}</div><strong>Scannez, le menu est là</strong><span lang="ar" dir="rtl">امسحوا الرمز لرؤية القائمة</span><em>Table ${t}</em></article>`);
+      cartes.push(`<article class="carte"><img src="assets/logo.webp" alt="La Zone Verte"><div class="qr ${u ? '' : 'vide'}">${qr(url)}</div><strong>Scannez, le menu est là</strong><span>Nature, saveur, détente</span><em>Table ${t}</em></article>`);
     }
     let h = ''; for (let i = 0; i < cartes.length; i += 4) h += `<div class="feuille">${cartes.slice(i, i + 4).join('')}</div>`;
     $('#feuilles').innerHTML = h;

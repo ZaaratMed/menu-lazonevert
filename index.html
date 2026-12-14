@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Menu La Zone Verte</title>
-<meta name="claude:search" content="Menu digital du café La Zone Verte, ouvert par QR code à table. On y parcourt petits déjeuners, boissons chaudes, jus frais et boissons fraîches avec leurs prix en dirhams, et on prépare une sélection à montrer au serveur. Photos des plats, marbre et filets or, mode clair ou sombre. Français, arabe, anglais.">
+<meta name="claude:search" content="Menu digital du café La Zone Verte, ouvert par QR code à table. On y parcourt petits déjeuners, boissons chaudes, jus frais et boissons fraîches avec leurs prix en dirhams, et on prépare une sélection à montrer au serveur. Photos des plats, marbre et filets or, mode clair ou sombre. Français et anglais.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Le menu de La Zone Verte, Café & Lounge : petits déjeuners, boissons chaudes, jus frais.">
 <meta name="theme-color" content="#f3f0e6">
@@ -14,14 +14,13 @@
 @font-face{font-family:Marcellus;src:url(assets/fonts/marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Alegreya Sans";font-weight:500;src:url(assets/fonts/alegreya-sans-500.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Alegreya Sans";font-weight:700;src:url(assets/fonts/alegreya-sans-700.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"El Messiri";font-weight:400 700;src:url(assets/fonts/el-messiri-arabic.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 :root{
   color-scheme:light;
   --marbre:url(assets/marbre-clair.webp); --fond:#f3f0e6; --s1:#fffdf8; --s2:#e4ecdf; --s3:#f3f0e6; --pied:#0f4430;
   --encre:#0c2c1f; --encre-2:#41584a; --accent:#12603f; --sur-accent:#fff; --ligne:#0c2c1f2e; --cadre:#b98138;
   --halo:#f6f3ea; --ombre:#3b34201f; --ombre-2:#3b342047; --nav:#fffdf8; --feuille:#fffdf8;
-  --titre:Marcellus,"El Messiri",Georgia,serif;
-  --texte:"Alegreya Sans","El Messiri",system-ui,sans-serif;
+  --titre:Marcellus,Georgia,serif;
+  --texte:"Alegreya Sans",system-ui,sans-serif;
   --g:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));
 }
 :root[data-mode=sombre]{
@@ -93,10 +92,6 @@ h2{font-size:clamp(36px,10vw,58px);margin-bottom:26px}
 #jus-frais{background:linear-gradient(color-mix(in srgb,var(--s3) 55%,#0000) 0 100%),var(--s3) var(--marbre) center top/760px}
 .prix{font-weight:700;white-space:nowrap;letter-spacing:-.01em}
 .prix b{font-weight:700}.prix small{font-size:.62em;margin-inline-start:.22em}
-.plus{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font:700 17px/1 var(--texte);transition:background .2s,color .2s,transform .2s}
-.plus::before,.plus::after{content:"";position:absolute;width:15px;height:2px;border-radius:2px;background:currentColor}.plus::after{transform:rotate(90deg)}
-.choisi .plus::before,.choisi .plus::after{display:none}
-button:active .plus,.plus:active{transform:scale(.9)}
 
 /* Petit déjeuner */
 .compris{border-block:1px solid var(--ligne);padding-block:18px;margin-bottom:12px}
@@ -107,61 +102,37 @@ button:active .plus,.plus:active{transform:scale(.9)}
 .formules li:last-child{border:0}
 .formules h3{font-size:25px}
 .formules p{color:var(--encre-2);margin-top:5px;line-height:1.3}
-.formules .pied{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.prix,.plus{color:var(--accent)}.formules .prix{font-size:29px}
+.prix{color:var(--accent)}.formules .prix{display:block;font-size:29px;margin-top:8px}
 .formules .photo{width:calc(100% - 8px);margin:4px}
-.choisi .plus{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
 .formules .maison{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:24px 28px}
 .formules .maison .photo{width:min(calc(100% - 8px),320px);margin:4px auto;border-width:4px;outline-offset:5px}
 .maison h3{font-size:38px}.maison .prix{font-size:40px}.maison p{font-size:19px}
 
 /* Boissons */
 .verres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 14px}
-.verres button{display:block;width:100%;text-align:center;position:relative}
-.verres button:active .photo{transform:scale(.97)}
-.verres .nom{display:block;font-weight:700;line-height:1.15;padding:12px 4px 2px}
+.verres li{text-align:center}
+.verres h3{font:700 17px/1.15 var(--texte);padding:12px 2px 3px}
 .verres .prix{font-size:23px}
-.verres .ligne{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:3px}
-.verres .plus{width:28px;height:28px;font-size:15px}
-.verres .plus::before,.verres .plus::after{width:11px}
 .jus{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
-.jus .nom{font-size:19px}.jus .prix{font-size:27px}
-.jus .ligne{gap:13px}.jus .plus{width:34px;height:34px;font-size:17px}
+.jus h3{font-size:19px}.jus .prix{font-size:27px}
 .fraiches{margin-top:88px}
 
 /* Pied */
-footer{padding:40px 0 120px;text-align:center;background:var(--pied);color:#f6eedc}
+footer{padding:40px 0 64px;text-align:center;background:var(--pied);color:#f6eedc}
 footer img{width:150px;height:150px}
 footer p{font-family:var(--titre);font-size:30px;margin:16px 0 18px;color:#f5dfa8}
 footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;font-size:18px}
 footer a{display:inline-block;padding:14px;margin-top:14px;font-size:15px;color:#c3cdbf;text-decoration:underline;text-underline-offset:4px}
 
-/* Sélection */
-.barre{position:fixed;z-index:21;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:14px;max-width:460px;margin-inline:auto;height:60px;padding-inline:24px;display:flex;justify-content:space-between;align-items:center;border-radius:30px;background:linear-gradient(100deg,#c68f43,#f0d08a 45%,#cf9a4c);color:#0b2d21;font-weight:700;font-size:18px;box-shadow:0 12px 30px var(--ombre-2);transform:translateY(150%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.9,.3,1.1),visibility .3s}
-.barre.vue{transform:none;visibility:visible}
-.barre .prix{font-size:25px;color:inherit}
-dialog{width:min(100%,520px);max-width:none;max-height:88dvh;margin:auto auto 0;border:0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));background:var(--feuille);color:var(--encre);border-radius:24px 24px 0 0;overflow-y:auto;overscroll-behavior:contain}
-dialog[open]{animation:glisse .28s ease-out}
-dialog::backdrop{background:#03100bcc}
-.tete{display:flex;justify-content:space-between;align-items:start;gap:12px}
-.tete h2{font-size:34px;margin:0}
-.tete p{color:var(--encre-2);margin-top:4px}
-.fermer{flex:none;width:44px;height:44px;position:relative;margin:-6px -8px 0 0}
-.fermer::before,.fermer::after{content:"";position:absolute;left:11px;top:21px;width:22px;height:2px;background:currentColor;transform:rotate(45deg)}.fermer::after{transform:rotate(-45deg)}
-.lignes{margin-top:14px}
-.lignes li{display:grid;grid-template-columns:minmax(0,1fr) auto 66px;gap:10px;align-items:center;padding-block:8px;border-bottom:1px solid var(--ligne);font-weight:700;font-size:18px;line-height:1.2}
-.lignes .prix{font-size:21px;text-align:end}
-.pas{display:flex;align-items:center}
-.pas button{width:44px;height:44px;font-size:24px;color:var(--accent)}
-.pas span{min-width:22px;text-align:center}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:20px;font-weight:700}
-.total .prix{font-size:42px}
-.vider{display:block;height:44px;margin:8px auto 0;padding-inline:16px;color:var(--encre-2);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-
-[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] footer p{line-height:1.35;font-weight:600}
-[dir=rtl] .pousse{right:auto;left:7%;transform:scaleX(-1)}
-[dir=rtl] .filet{transform:scaleX(-1)}
-[dir=rtl] .fermer{margin:-6px 0 0 -8px}
+/* Chargeur : le logo se remplit comme une tasse, puis prend sa place */
+.charge{overflow:hidden}.charge .medaillon,.pose .medaillon{visibility:hidden}
+#chargeur{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:30px;animation:secours .01s 9s forwards}
+#chargeur .fond{position:absolute;inset:0;transition:opacity .6s ease}
+#chargeur .disque{position:relative;width:min(66vw,42svh,320px);aspect-ratio:1;border-radius:50%;box-shadow:0 26px 50px -10px var(--ombre-2),0 6px 14px var(--ombre-2);transform-origin:0 0;transition:transform .75s cubic-bezier(.6,0,.2,1)}
+#chargeur .disque svg{width:100%;height:100%}
+#chargeur p{position:relative;font:400 25px/1.2 var(--titre);text-shadow:0 0 12px var(--halo);transition:opacity .25s}
+.pose #chargeur .fond,.pose #chargeur p{opacity:0}.pose #chargeur{pointer-events:none}
+@keyframes secours{to{visibility:hidden}}
 
 @media(min-width:700px){
   .formules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
@@ -169,12 +140,11 @@ dialog::backdrop{background:#03100bcc}
   .formules .maison .photo{width:100%;max-width:420px}.maison h3{font-size:54px}.maison .prix{font-size:52px}.maison p{font-size:21px}
   .formules li:nth-last-child(2):not(.maison){border-bottom:1px solid var(--ligne)}
   .compris{display:flex;align-items:center;gap:40px}.compris h3{flex:0 0 190px;font-size:25px;margin:0}.compris ul{flex:1;font-size:16px}.compris img{width:76px}
-  .verres{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}.verres .nom{font-size:19px}
+  .verres{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}.verres h3{font-size:19px}
   .jus{grid-template-columns:repeat(5,minmax(0,1fr))}
   .trois{grid-template-columns:repeat(3,minmax(0,1fr))}
   .portes img{width:96px;height:96px}
   section{padding-block:80px 160px}
-  dialog{margin:auto;border-radius:24px}
 }
 @media(min-width:960px){
   .accueil .dans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-content:center}
@@ -184,7 +154,6 @@ dialog::backdrop{background:#03100bcc}
 }
 @keyframes tour{to{transform:rotate(1turn)}}
 @keyframes monte{0%{opacity:0;transform:translateY(22px)}40%{opacity:.4}100%{opacity:0;transform:translateY(-26px)}}
-@keyframes glisse{from{transform:translateY(60px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>try{if(localStorage.getItem("lzv-mode")==="sombre")document.documentElement.dataset.mode="sombre"}catch{}</script>
@@ -192,12 +161,69 @@ dialog::backdrop{background:#03100bcc}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a86f2c"/><stop offset=".3" stop-color="#eccb85"/><stop offset=".55" stop-color="#c68f43"/><stop offset=".8" stop-color="#f0d08a"/><stop offset="1" stop-color="#9a6427"/></linearGradient></svg>
 
+<div id="chargeur" role="status">
+  <div class="fond marbre"></div>
+  <div class="disque"><svg viewBox="0 0 400 400" aria-hidden="true">
+    <clipPath id="niveau"><path id="plein" d="M0 400H400V400H0Z"/></clipPath>
+    <clipPath id="rond"><circle cx="200" cy="200" r="196"/></clipPath>
+    <circle cx="200" cy="200" r="198" fill="#070a08"/>
+    <image href="assets/logo.webp" width="400" height="400" opacity=".2"/>
+    <image href="assets/logo.webp" width="400" height="400" clip-path="url(#niveau)"/>
+    <g clip-path="url(#rond)"><path id="vague" fill="none" stroke="#f5dfa8" stroke-width="3"/></g>
+  </svg></div>
+  <p id="attente">Votre menu se prépare</p>
+</div>
+<script>
+{
+  const html = document.documentElement, boite = document.getElementById('chargeur');
+  const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  try { if (localStorage.getItem('lzv-lang') === '1') document.getElementById('attente').textContent = 'Your menu is on its way' } catch {}
+  if (document.referrer.startsWith(location.origin + '/credits')) boite.remove(); /* retour depuis les crédits */
+  else {
+    html.classList.add('charge');
+    const plein = document.getElementById('plein'), vague = document.getElementById('vague'), disque = boite.querySelector('.disque');
+    let pret = false, debut = 0, avant = 0, niveau = 0, fini = false;
+    const finir = () => {
+      if (fini) return;
+      fini = true;
+      html.classList.replace('charge', 'pose');
+      const a = disque.getBoundingClientRect(), b = document.querySelector('.medaillon').getBoundingClientRect();
+      if (!calme && b.bottom > 0) disque.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`;
+      else disque.style.opacity = 0;
+      setTimeout(() => { html.classList.remove('pose'); boite.remove(); }, calme ? 300 : 780);
+    };
+    const image = t => {
+      debut ||= t; avant ||= t;
+      const s = (t - debut) / 1000, dt = (t - avant) / 1000;
+      avant = t;
+      /* 1,5 s pour se remplir ; attend à 80 % tant que les photos arrivent */
+      niveau = Math.min(pret ? 1 : .8, calme ? 1 : niveau + dt / 1.5);
+      const y = 400 - 400 * niveau, h = 9 * Math.min(1, (1 - niveau) * 6);
+      let d = '';
+      for (let x = 0; x <= 400; x += 20) d += `${x ? 'L' : 'M'}${x} ${(y + h * Math.sin(x / 52 + s * 4.2) + h * .5 * Math.sin(x / 27 - s * 3)).toFixed(1)}`;
+      vague.setAttribute('d', d); plein.setAttribute('d', d + 'V400H0Z');
+      if (niveau < 1) requestAnimationFrame(image);
+      else vague.style.opacity = 0;
+    };
+    requestAnimationFrame(image);
+    /* la fin suit l'horloge, pas les images par seconde : 1,8 s au moins, 5,6 s au plus */
+    const depart = performance.now();
+    const complet = () => {
+      if (pret) return;
+      pret = true;
+      setTimeout(finir, Math.max(600, 1800 - (performance.now() - depart)));
+    };
+    addEventListener('load', complet);
+    setTimeout(complet, 5000);
+  }
+}
+</script>
+
 <header class="accueil marbre" id="accueil">
   <div class="langues" role="group" aria-label="Affichage et langue">
     <button type="button" id="mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lune" d="M20 14.500A8.500 8.500 0 1 1 9.500 4 6.800 6.800 0 0 0 20 14.500Z"/><g class="soleil"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></g></svg></button>
     <button type="button" data-langue="0" lang="fr" aria-label="Français">FR</button>
-    <button type="button" data-langue="1" lang="ar" aria-label="العربية">ع</button>
-    <button type="button" data-langue="2" lang="en" aria-label="English">EN</button>
+    <button type="button" data-langue="1" lang="en" aria-label="English">EN</button>
   </div>
   <div class="dans">
     <div class="medaillon">
@@ -240,64 +266,44 @@ dialog::backdrop{background:#03100bcc}
   <a href="credits.html" data-t="credits">Crédits photos</a>
 </div></footer>
 
-<button type="button" class="barre" id="barre"><span></span><span class="prix"></span></button>
-
-<dialog id="choix" aria-labelledby="choix-titre">
-  <div class="tete"><div><h2 id="choix-titre" data-t="selection">Ma sélection</h2><p id="choix-note"></p></div>
-  <button type="button" class="fermer" id="fermer"></button></div>
-  <ul class="lignes" id="lignes"></ul>
-  <div class="total"><span data-t="total">Total</span><span class="prix" id="total"></span></div>
-  <button type="button" class="vider" id="vider" data-t="vider">Tout effacer</button>
-</dialog>
-
 <script src="menu.js"></script>
 <script>
 {
   const T = {
-    appetit: ['Bon appétit', 'بالصحة والراحة', 'Enjoy your time'],
-    matin: ['Bonjour', 'صباح الخير', 'Good morning'], aprem: ['Bon après-midi', 'مساء الخير', 'Good afternoon'], soir: ['Bonsoir', 'مساء الخير', 'Good evening'],
-    table: ['table', 'طاولة', 'table'],
-    compris: ['Compris dans chaque formule', 'مشمول في كل فطور', 'Included with every breakfast'],
-    attend: ['On vous attend.', 'في انتظاركم', 'See you soon.'], wifi: ['Wi-Fi gratuit', 'واي فاي مجاني', 'Free Wi-Fi'], ambiance: ['Ambiance agréable', 'أجواء مريحة', 'Pleasant atmosphere'], service: ['Service de qualité', 'خدمة راقية', 'Quality service'],
-    selection: ['Ma sélection', 'اختياراتي', 'My selection'], total: ['Total', 'المجموع', 'Total'], vider: ['Tout effacer', 'مسح الكل', 'Clear all'], fermer: ['Fermer', 'إغلاق', 'Close'],
-    montrer: ['Montrez cet écran au serveur.', 'أظهروا هذه الشاشة للنادل.', 'Show this screen to your waiter.'],
-    credits: ['Crédits photos', 'حقوق الصور', 'Photo credits'], sombre: ['Mode sombre', 'الوضع الداكن', 'Dark mode'],
-    ajouter: ['Ajouter', 'إضافة', 'Add'], retirer: ['Retirer', 'إزالة', 'Remove'], dh: ['DH', 'درهم', 'DH'],
+    appetit: ['Bon appétit', 'Enjoy your time'],
+    matin: ['Bonjour', 'Good morning'], aprem: ['Bon après-midi', 'Good afternoon'], soir: ['Bonsoir', 'Good evening'],
+    table: ['table', 'table'],
+    compris: ['Compris dans chaque formule', 'Included with every breakfast'],
+    attend: ['On vous attend.', 'See you soon.'], wifi: ['Wi-Fi gratuit', 'Free Wi-Fi'], ambiance: ['Ambiance agréable', 'Pleasant atmosphere'], service: ['Service de qualité', 'Quality service'],
+    credits: ['Crédits photos', 'Photo credits'], sombre: ['Mode sombre', 'Dark mode'],
+    dh: ['DH', 'DH'],
   };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const lire = (st, k) => { try { return JSON.parse(st().getItem(k)) } catch { return null } };
-  const ecrire = (st, k, v) => { try { st().setItem(k, JSON.stringify(v)) } catch {} };
-  const local = () => localStorage, visite = () => sessionStorage;
-
-  const articles = new Map(MENU.flatMap(c => c.articles.map(a => [a.id, a])));
   const table = (new URLSearchParams(location.search).get('table') || '').replace(/[^0-9]/g, '').slice(0, 3);
-  const choix = new Map((lire(visite, 'lzv-choix') || []).filter(([id, q]) => articles.has(id) && q > 0));
-  let L = lire(local, 'lzv-langue');
-  if (![0, 1, 2].includes(L)) { const n = navigator.language || ''; L = n.startsWith('ar') ? 1 : n.startsWith('en') ? 2 : 0; }
+  /* Français par défaut ; l'anglais seulement si le client le choisit */
+  let L = 0;
+  try { if (localStorage.getItem('lzv-lang') === '1') L = 1 } catch {}
 
   const prix = p => `<span class="prix"><b>${p}</b><small>${T.dh[L]}</small></span>`;
-  const liste = cles => { const s = cles.map(k => INGREDIENTS[k][L]).join(L === 1 ? '، ' : ', '); return s[0] + (L === 1 ? s.slice(1) : s.slice(1).replace(/, (?!Danone)(\p{Lu})/gu, (m, c) => ', ' + c.toLowerCase())); };
+  const liste = cles => { const s = cles.map(k => INGREDIENTS[k][L]).join(', '); return s[0] + s.slice(1).replace(/, (?!Danone)(\p{Lu})/gu, (m, c) => ', ' + c.toLowerCase()); };
 
   const feuille = (a, e, c) => `<g transform="translate(14 44) rotate(${a}) scale(${e})"><path d="M0 0C-9-7-9-19 0-28 9-19 9-7 0 0Z" fill="${c}" stroke="url(#or)"/><path d="M0-1V-23" stroke="#d9ae62" stroke-width=".7"/></g>`;
   const photo = (f, cls, t = 480, vite) => `<img class="photo ${cls}" src="photos/${f}.webp" width="${t}" height="${cls === 'arche' ? t * 1.25 : t}" alt=""${vite ? '' : ' loading="lazy"'} decoding="async">`;
   for (const p of $$('.pousse')) p.innerHTML = feuille(52, 1.55, '#1f6a44') + feuille(8, .95, '#2f7a4b');
 
   function formule(a) {
-    return `<li class="${a.maison ? 'maison' : ''}" data-id="${a.id}">${photo(a.id, 'ronde', a.maison ? 640 : 480)}<div><h3>${a.nom[L]}</h3><p>${liste(a.avec)}</p><div class="pied">${prix(a.prix)}<button type="button" class="plus" data-ajout="${a.id}"></button></div></div></li>`;
+    return `<li class="${a.maison ? 'maison' : ''}">${photo(a.id, 'ronde', a.maison ? 640 : 480)}<div><h3>${a.nom[L]}</h3><p>${liste(a.avec)}</p>${prix(a.prix)}</div></li>`;
   }
   function boisson(a) {
-    return `<li data-id="${a.id}"><button type="button" data-ajout="${a.id}">${photo(a.id, 'arche')}<span class="nom">${a.nom[L]}</span><span class="ligne">${prix(a.prix)}<span class="plus"></span></span></button></li>`;
+    return `<li>${photo(a.id, 'arche')}<h3>${a.nom[L]}</h3>${prix(a.prix)}</li>`;
   }
 
   function rendre() {
-    document.documentElement.lang = ['fr', 'ar', 'en'][L];
-    document.documentElement.dir = L === 1 ? 'rtl' : 'ltr';
+    document.documentElement.lang = ['fr', 'en'][L];
     for (const e of $$('[data-t]')) e.textContent = T[e.dataset.t][L];
     for (const b of $$('[data-langue]')) b.setAttribute('aria-pressed', +b.dataset.langue === L);
     const h = new Date().getHours(), moment = h >= 4 && h < 12 ? 'matin' : h >= 12 && h < 18 ? 'aprem' : 'soir';
-    $('#salut').textContent = T[moment][L] + (table ? (L === 1 ? '، ' : ', ') + T.table[L] + ' ' + table : '');
-    $('#choix-note').textContent = (table ? T.table[L][0].toUpperCase() + T.table[L].slice(1) + ' ' + table + '. ' : '') + T.montrer[L];
-    $('#fermer').setAttribute('aria-label', T.fermer[L]);
+    $('#salut').textContent = T[moment][L] + (table ? ', ' + T.table[L] + ' ' + table : '');
     $('#mode').setAttribute('aria-label', T.sombre[L]);
 
     const portes = ['marocain', 'cappuccino', 'jus-orange', 'eau-minerale'];
@@ -310,41 +316,12 @@ dialog::backdrop{background:#03100bcc}
         ? `<div class="compris"><h3>${T.compris[L]}</h3><ul>${COMPRIS.map(k => `<li>${photo('avec-' + k, 'ronde', 160)}${INGREDIENTS[k][L]}</li>`).join('')}</ul></div><ul class="formules">${c.articles.map(formule).join('')}</ul>`
         : `<ul class="verres ${['', 'chauds', 'jus', 'trois'][i]}">${c.articles.map(boisson).join('')}</ul>`);
     });
-    compter(); suivre();
+    suivre();
   }
 
-  function compter() {
-    let n = 0, t = 0;
-    for (const [id, q] of choix) { n += q; t += q * articles.get(id).prix; }
-    for (const li of $$('li[data-id]')) {
-      const a = articles.get(li.dataset.id), q = choix.get(a.id) || 0;
-      li.classList.toggle('choisi', q > 0);
-      li.querySelector('.plus').textContent = q || '';
-      li.querySelector('[data-ajout]').setAttribute('aria-label', `${T.ajouter[L]} ${a.nom[L]}, ${a.prix} ${T.dh[L]}${q ? ` (${q})` : ''}`);
-    }
-    $('#barre').classList.toggle('vue', n > 0);
-    if (n) { $('#barre span').textContent = `${T.selection[L]} (${n})`; $('#barre .prix').innerHTML = prix(t); }
-    $('#total').innerHTML = prix(t);
-    $('#lignes').innerHTML = [...choix].map(([id, q]) => { const a = articles.get(id);
-      return `<li><span>${a.nom[L]}</span><span class="pas"><button type="button" data-moins="${id}" aria-label="${T.retirer[L]} ${a.nom[L]}">−</button><span>${q}</span><button type="button" data-encore="${id}" aria-label="${T.ajouter[L]} ${a.nom[L]}">+</button></span>${prix(a.prix * q)}</li>`; }).join('');
-    ecrire(visite, 'lzv-choix', [...choix]);
-  }
-  function changer(id, d) {
-    const q = (choix.get(id) || 0) + d;
-    q > 0 ? choix.set(id, Math.min(q, 99)) : choix.delete(id);
-    compter();
-    if (!choix.size && $('#choix').open) $('#choix').close();
-  }
-
-  document.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.ajout) changer(b.dataset.ajout, 1);
-    else if (b.dataset.encore || b.dataset.moins) {
-      const id = b.dataset.encore || b.dataset.moins, sens = b.dataset.encore ? 'encore' : 'moins';
-      changer(id, sens === 'encore' ? 1 : -1);
-      ($(`#lignes [data-${sens}="${id}"]`) || $('#fermer')).focus({ preventScroll: true });
-    }
-    else if (b.dataset.langue) { L = +b.dataset.langue; ecrire(local, 'lzv-langue', L); rendre(); }
+  for (const b of $$('[data-langue]')) b.addEventListener('click', () => {
+    L = +b.dataset.langue; try { localStorage.setItem('lzv-lang', L) } catch {}
+    rendre();
   });
   function peindre() {
     const sombre = document.documentElement.dataset.mode === 'sombre';
@@ -356,11 +333,6 @@ dialog::backdrop{background:#03100bcc}
     d.mode = m; try { localStorage.setItem('lzv-mode', m) } catch {}
     peindre();
   });
-  $('#barre').addEventListener('click', () => $('#choix').showModal());
-  $('#fermer').addEventListener('click', () => $('#choix').close());
-  $('#vider').addEventListener('click', () => { choix.clear(); compter(); $('#choix').close(); });
-  $('#choix').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-
   let attente = 0;
   function suivre() {
     attente = 0;

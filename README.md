@@ -1,6 +1,6 @@
 # Menu digital · La Zone Verte
 
-Menu à ouvrir par QR code à table : français, arabe, anglais, mode clair et sombre. Site statique, sans installation ni compilation.
+Menu à ouvrir par QR code à table : français et anglais, mode clair et sombre. Site statique, sans installation ni compilation.
 
 | Fichier | Rôle |
 | --- | --- |
