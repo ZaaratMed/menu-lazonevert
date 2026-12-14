@@ -1,0 +1,6 @@
+.claude
+.git
+.gitignore
+.vercelignore
+.env*
+README.md
