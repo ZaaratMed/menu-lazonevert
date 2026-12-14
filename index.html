@@ -300,7 +300,7 @@ dialog::backdrop{background:#03100bcc}
     $('#fermer').setAttribute('aria-label', T.fermer[L]);
     $('#mode').setAttribute('aria-label', T.sombre[L]);
 
-    const portes = ['zone-verte', 'cappuccino', 'jus-orange', 'eau-minerale'];
+    const portes = ['marocain', 'cappuccino', 'jus-orange', 'eau-minerale'];
     $('#portes').innerHTML = MENU.map((c, i) => `<a href="#${c.id}">${photo(portes[i], 'ronde', 200, true)}<span>${c.titre[L]}</span></a>`).join('');
     $('#nav div').innerHTML = MENU.map(c => `<a href="#${c.id}">${c.court[L]}</a>`).join('');
 
