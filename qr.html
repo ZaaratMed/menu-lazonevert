@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cartes QR des tables</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Marcellus;src:url(assets/fonts/marcellus.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(assets/fonts/alegreya-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(assets/fonts/alegreya-sans-700.woff2) format("woff2")}
+@font-face{font-family:"El Messiri";font-weight:400 700;src:url(assets/fonts/el-messiri-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f1e8d5;color:#0c2c1f;font:500 17px/1.45 "Alegreya Sans","El Messiri",system-ui,sans-serif;font-variant-numeric:lining-nums}
+h1{font:400 clamp(32px,6vw,46px)/1.08 Marcellus,Georgia,serif;margin:0 0 8px}
+form{max-width:860px;margin:auto;padding:36px 20px 28px}
+form p{margin:0;max-width:62ch}
+.champs{display:grid;grid-template-columns:minmax(0,1fr) 100px 100px 130px;gap:14px;margin:24px 0 8px}
+label{font-weight:700;display:block}
+input,select{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;font:500 18px "Alegreya Sans",sans-serif;color:inherit;background:#fffdf6;border:1.5px solid #0c2c1f66;border-radius:10px}
+:focus-visible{outline:3px solid #12603f;outline-offset:2px}
+#etat{min-height:26px;font-weight:700}
+#etat.non{color:#9a2318}
+button{height:52px;margin-top:16px;padding:0 28px;border:0;border-radius:26px;background:#12603f;color:#fff;font:700 18px "Alegreya Sans",sans-serif;cursor:pointer}
+button:disabled{background:#0c2c1f33;color:#0c2c1f99;cursor:not-allowed}
+#feuilles{display:flex;flex-direction:column;align-items:center;gap:24px;padding:0 0 60px;overflow-x:auto}
+.feuille{display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm;width:210mm;height:297mm;background:#fff;flex:none;box-shadow:0 10px 40px #0003}
+.carte{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:7.5mm 0 0;background:#f3f0e6 url(assets/marbre-clair.webp) center/150mm;color:#0c2c1f;text-align:center;outline:.2mm dashed #0c2c1f55;outline-offset:-.1mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
+.carte>img{width:55mm;height:55mm}
+.qr{margin-top:5mm;width:46mm;height:46mm;background:#fffdf6;border:.7mm solid #d9ae62;border-radius:3mm;position:relative}
+.qr svg{width:100%;height:100%;display:block}
+.qr.vide svg{opacity:.12}
+.qr.vide::after{content:"Lien à mettre";position:absolute;inset:0;display:grid;place-items:center;color:#9a2318;font:700 5mm "Alegreya Sans",sans-serif}
+.carte strong{display:block;font:400 6.6mm/1.15 Marcellus,Georgia,serif;margin-top:4mm}
+.carte span{font:600 5mm/1.5 "El Messiri",sans-serif;color:#12603f}
+.sombre .carte{background:#0b2d21 url(assets/marbre.webp) center/150mm;color:#f6eedc;outline-color:#f6eedc55}.sombre .carte span{color:#f5dfa8}
+.carte em{font:700 5.2mm/1 "Alegreya Sans",sans-serif;color:#0b2d21;background:#e9c77f;padding:1.7mm 5mm;border-radius:5mm;margin-top:2.6mm}
+@media(max-width:620px){.champs{grid-template-columns:1fr 1fr}.champs label:first-child{grid-column:1/-1}#feuilles{align-items:flex-start}}
+@page{size:A4 portrait;margin:0}
+@media print{body{background:none}form{display:none}#feuilles{display:block;padding:0;overflow:visible}.feuille{box-shadow:none;break-after:page}.feuille:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<form id="form">
+  <h1>Cartes QR des tables</h1>
+  <p>Quatre cartes par feuille A4, à découper. Le numéro de table est inclus dans chaque QR code et s’affiche sur le menu du client.</p>
+  <div class="champs">
+    <label>Lien du menu<input id="lien" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+    <label>De la table<input id="de" type="number" min="1" max="999" value="1"></label>
+    <label>À la table<input id="a" type="number" min="1" max="999" value="12"></label>
+    <label>Style<select id="style"><option value="">Clair</option><option value="sombre">Sombre</option></select></label>
+  </div>
+  <p id="etat" role="status"></p>
+  <button id="imprimer">Imprimer les cartes</button>
+</form>
+<div id="feuilles"></div>
+<script src="assets/qrcode.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const lire = () => { try { return localStorage.getItem('lzv-lien') } catch { return null } };
+  const local = h => /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(h);
+  $('#lien').value = lire() || (location.protocol === 'https:' && !local(location.hostname) ? location.href.replace(/qr(\.html)?([?#].*)?$/, '') : '');
+
+  function adresse() {
+    try { const u = new URL($('#lien').value.trim()); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') && !local(u.hostname) ? u : null } catch { return null }
+  }
+  function qr(texte) {
+    const q = qrcode(0, 'Q'); q.addData(texte, 'Byte'); q.make();
+    const n = q.getModuleCount(), m = 4; let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + m} ${y + m}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="${d}" fill="#06281c"/></svg>`;
+  }
+  function dessiner() {
+    const u = adresse(), borne = v => Math.min(999, Math.max(1, parseInt(v, 10) || 1));
+    const de = borne($('#de').value), a = Math.min(Math.max(de, borne($('#a').value)), de + 199), cartes = [];
+    for (let t = de; t <= a; t++) {
+      let url = 'https://exemple.ma/?table=' + t;
+      if (u) { const v = new URL(u); v.hash = ''; v.searchParams.set('table', t); url = v.href; }
+      cartes.push(`<article class="carte"><img src="assets/logo.webp" alt="La Zone Verte"><div class="qr ${u ? '' : 'vide'}">${qr(url)}</div><strong>Scannez, le menu est là</strong><span lang="ar" dir="rtl">امسحوا الرمز لرؤية القائمة</span><em>Table ${t}</em></article>`);
+    }
+    let h = ''; for (let i = 0; i < cartes.length; i += 4) h += `<div class="feuille">${cartes.slice(i, i + 4).join('')}</div>`;
+    $('#feuilles').innerHTML = h;
+    $('#feuilles').className = $('#style').value;
+    const n = cartes.length, p = Math.ceil(n / 4);
+    $('#etat').textContent = u ? `${n} carte${n > 1 ? 's' : ''} sur ${p} feuille${p > 1 ? 's' : ''} A4.` : 'Mettez le lien du menu en ligne pour activer l’impression.';
+    $('#etat').classList.toggle('non', !u);
+    $('#imprimer').disabled = !u;
+    if (u) try { localStorage.setItem('lzv-lien', $('#lien').value.trim()) } catch {}
+  }
+  $('#form').addEventListener('input', dessiner);
+  $('#form').addEventListener('submit', e => { e.preventDefault(); if (adresse()) print(); });
+  dessiner();
+}
+</script>
+</body>
+</html>
